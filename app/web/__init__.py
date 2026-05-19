@@ -1,9 +1,7 @@
-"""Server-rendered web frontend."""
-
-from .deps import clear_auth_cookie, get_auth_service, optional_user, set_auth_cookie
+# app/web/__init__.py
+from .deps import clear_auth_cookie, optional_user, set_auth_cookie
 from .flash import Flash, pop_all, push
 from .forms import handle_form_error
-from .router import router
 from .schemas import (
     DashboardContext,
     LoginContext,
@@ -12,16 +10,15 @@ from .schemas import (
     TemplateContext,
 )
 
+# router импортируем внутри main.py или factory, чтобы избежать цикла
 __all__ = [
-    "router",
+    "clear_auth_cookie",
+    "optional_user",
+    "set_auth_cookie",
     "Flash",
     "push",
     "pop_all",
     "handle_form_error",
-    "get_auth_service",
-    "optional_user",
-    "set_auth_cookie",
-    "clear_auth_cookie",
     "DashboardContext",
     "LoginContext",
     "RegisterContext",

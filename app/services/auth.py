@@ -7,7 +7,7 @@ from app.core.exceptions import InvalidCredentialsError, TokenInvalidError, User
 from app.core.security import create_access_token, hash_password, verify_password
 from app.models import User
 from app.repositories.protocols import IUserRepository
-from app.schemas import LoginRequest, RegisterRequest
+from app.web.schemas import LoginRequest, RegisterRequest
 
 
 class AuthService:

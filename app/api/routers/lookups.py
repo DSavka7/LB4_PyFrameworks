@@ -8,7 +8,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, Query
 
 from app.api.deps import get_current_user, get_lookup_service
 from app.models import GeoLocation, LookupRecord, User
-from app.schemas import CoordinatesOut, GeoLocationOut, IPLookupRequest, LookupRecordOut
+from app.web.schemas import CoordinatesOut, GeoLocationOut, IPLookupRequest, LookupRecordOut
 from app.services.lookup import LookupService
 
 router = APIRouter(prefix="/lookups", tags=["lookups"])

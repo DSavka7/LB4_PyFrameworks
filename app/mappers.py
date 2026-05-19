@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from app.models import GeoLocation, LookupRecord
-from app.schemas import CoordinatesOut, GeoLocationOut, LookupRecordOut
+from app.web.schemas import CoordinatesOut, GeoLocationOut, LookupRecordOut
 
 
 def geo_to_out(loc: GeoLocation) -> GeoLocationOut:

@@ -1,5 +1,4 @@
-"""FastAPI dependency providers."""
-
+# app/api/deps.py
 from __future__ import annotations
 
 from typing import Annotated
@@ -16,7 +15,7 @@ from app.models import User
 from app.repositories.history import HistoryRepository
 from app.repositories.protocols import IHistoryRepository, IUserRepository
 from app.repositories.users import UserRepository
-from app.schemas import TokenPayload
+from app.web.schemas import TokenPayload          # ← ИСПРАВЛЕНО
 from app.services.auth import AuthService
 from app.services.geolocation import GeolocationService
 from app.services.lookup import LookupService
@@ -64,5 +63,5 @@ async def get_current_user(
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> User:
     payload = decode_access_token(token, settings)
-    TokenPayload.model_validate(payload)  # raises on invalid
+    TokenPayload.model_validate(payload)
     return await auth.get_user(payload["sub"])

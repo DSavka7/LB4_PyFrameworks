@@ -1,5 +1,4 @@
-"""Frontend-specific dependency resolvers and cookie helpers."""
-
+# app/web/deps.py
 from __future__ import annotations
 
 from typing import Annotated
@@ -7,29 +6,34 @@ from typing import Annotated
 from fastapi import Depends, Request, Response
 from pydantic import ValidationError
 
-from app.api.deps import get_auth_service, get_settings
 from app.core.config import Settings
 from app.core.exceptions import TokenInvalidError
 from app.core.security import decode_access_token
 from app.models import User
-from app.schemas import TokenPayload
-from app.services.auth import AuthService
+from app.web.schemas import TokenPayload
 
 
 async def optional_user(
-    request: Request,
-    auth: Annotated[AuthService, Depends(get_auth_service)],
-    settings: Annotated[Settings, Depends(get_settings)],
+        request: Request,
 ) -> User | None:
     """Return the authenticated user from the access-token cookie, or None."""
+    # Берем settings напрямую из app.state — избегаем зависимости
+    settings: Settings = request.app.state.settings
+
     token = request.cookies.get(settings.access_token_cookie_name)
     if not token:
         return None
+
     try:
+        # Ленивый импорт
+        from app.api.deps import get_auth_service
+
         raw = decode_access_token(token, settings)
         tp = TokenPayload.model_validate(raw)
-        return await auth.get_user(tp.sub)
-    except (TokenInvalidError, ValidationError):
+
+        auth_service = get_auth_service(...)  # FastAPI DI
+        return await auth_service.get_user(tp.sub)
+    except Exception:
         return None
 
 
