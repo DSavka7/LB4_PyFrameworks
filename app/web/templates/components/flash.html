@@ -1,0 +1,11 @@
+{% if flashes %}
+<div class="flash-stack">
+  {% for f in flashes %}
+    <div class="flash flash-{{ f.category }}">
+      <span class="flash-tag">{{ f.category|upper }}</span>
+      <span class="flash-msg">{{ f.message }}</span>
+      <button class="flash-close" data-dismiss="true" aria-label="Close">×</button>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}

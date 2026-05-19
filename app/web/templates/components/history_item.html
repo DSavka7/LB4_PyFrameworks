@@ -1,0 +1,14 @@
+<li class="history-item">
+  <div class="history-top">
+    <span class="history-ip">{{ rec.ip_address }}</span>
+    <span class="history-time">{{ rec.queried_at.strftime("%Y-%m-%d %H:%M") }}</span>
+  </div>
+
+  <div class="history-loc">
+    {{ rec.location.city }}, {{ rec.location.region }}, {{ rec.location.country }}
+  </div>
+
+  <div class="history-meta">
+    {{ rec.location.timezone }} · {{ rec.location.isp }}
+  </div>
+</li>

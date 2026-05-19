@@ -1,0 +1,36 @@
+{% extends "../base.html" %}
+{% block title %}Dashboard · GeoIP{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1 class="page-title">IP LOOKUP</h1>
+    <p class="page-sub">Trace an IP address</p>
+
+    <form method="post" action="/lookup" class="lookup-form" data-loading>
+        <div class="field">
+            <label class="field-label">Target IP</label>
+            <div class="input-row">
+                <input type="text" name="ip_address" value="{{ ip_value }}" placeholder="8.8.8.8" required>
+                <button type="submit" class="btn btn-primary">
+                    <span class="btn-text">Lookup</span>
+                    <span class="spinner"></span>
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="card">
+    <div class="section-title">Recent Lookups ({{ history|length }})</div>
+
+    {% if history %}
+        <ul class="history-list">
+            {% for rec in history %}
+                {% include "../components/history_item.html" %}
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="empty">No lookups yet. Try searching for an IP above.</div>
+    {% endif %}
+</div>
+{% endblock %}

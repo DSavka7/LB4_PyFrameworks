@@ -1,0 +1,27 @@
+{% extends "../base.html" %}
+{% block title %}Login · GeoIP{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+    <div class="card auth-card">
+        <h1 class="page-title">AUTH</h1>
+        <p class="page-sub">Sign in to access the dashboard</p>
+
+        <form method="post" class="auth-form" data-loading>
+            <div class="field">
+                <label class="field-label">Username</label>
+                <input type="text" name="username" value="{{ username_value }}" required>
+            </div>
+            <div class="field">
+                <label class="field-label">Password</label>
+                <input type="password" name="password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Login</button>
+        </form>
+
+        <p class="auth-footer">
+            No account? <a href="/register">Register here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+<div class="topbar">
+  <a href="/" class="logo">
+    <span class="logo-bracket">[</span>GeoIP<span class="logo-bracket">]</span>
+  </a>
+
+  <nav class="nav">
+    {% if user %}
+      <a href="/" class="nav-link {% if request.url.path == '/' %}active{% endif %}">Dashboard</a>
+      <a href="/result" class="nav-link {% if request.url.path == '/result' %}active{% endif %}">Result</a>
+
+      <span class="nav-sep">|</span>
+
+      <span class="nav-user">{{ user.username }}</span>
+      <form action="/logout" method="post" style="display: inline;">
+        <button type="submit" class="btn btn-ghost btn-sm">Logout</button>
+      </form>
+    {% else %}
+      <a href="/login" class="nav-link {% if request.url.path == '/login' %}active{% endif %}">Login</a>
+      <a href="/register" class="nav-link {% if request.url.path == '/register' %}active{% endif %}">Register</a>
+    {% endif %}
+  </nav>
+</div>

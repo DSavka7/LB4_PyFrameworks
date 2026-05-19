@@ -1,0 +1,29 @@
+{% extends "../base.html" %}
+{% block title %}Register · GeoIP{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+    <div class="card auth-card">
+        <h1 class="page-title">CREATE ACCOUNT</h1>
+        <p class="page-sub">Register to unlock IP lookup</p>
+
+        <form method="post" class="auth-form" data-loading>
+            <div class="field">
+                <label class="field-label">Username</label>
+                <input type="text" name="username" value="{{ username_value }}" required>
+                <div class="field-hint">3–50 chars · letters, digits, _ . -</div>
+            </div>
+            <div class="field">
+                <label class="field-label">Password</label>
+                <input type="password" name="password" required>
+                <div class="field-hint">Minimum 8 characters</div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Create account</button>
+        </form>
+
+        <p class="auth-footer">
+            Already registered? <a href="/login">Sign in</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
