@@ -1,29 +1,50 @@
-{% extends "../base.html" %}
-{% block title %}Register · GeoIP{% endblock %}
+{% extends "base.html" %}
+{% block title %}Result · GeoIP{% endblock %}
 
 {% block content %}
-<div class="auth-shell">
-    <div class="card auth-card">
-        <h1 class="page-title">CREATE ACCOUNT</h1>
-        <p class="page-sub">Register to unlock IP lookup</p>
+<div class="result-shell">
+    <div class="card result-card">
+        <h1 class="page-title">LOOKUP RESULT</h1>
+        <p class="page-sub">Geolocation data for <code class="mono">{{ result.ip_address }}</code></p>
 
-        <form method="post" class="auth-form" data-loading>
-            <div class="field">
-                <label class="field-label">Username</label>
-                <input type="text" name="username" value="{{ username_value }}" required>
-                <div class="field-hint">3–50 chars · letters, digits, _ . -</div>
+        <dl class="result-grid">
+            <div class="result-field">
+                <dt>IP Address</dt>
+                <dd class="mono">{{ result.ip_address }}</dd>
             </div>
-            <div class="field">
-                <label class="field-label">Password</label>
-                <input type="password" name="password" required>
-                <div class="field-hint">Minimum 8 characters</div>
+            <div class="result-field">
+                <dt>Country</dt>
+                <dd>{{ result.country }}</dd>
             </div>
-            <button type="submit" class="btn btn-primary btn-full">Create account</button>
-        </form>
+            <div class="result-field">
+                <dt>Region</dt>
+                <dd>{{ result.region }}</dd>
+            </div>
+            <div class="result-field">
+                <dt>City</dt>
+                <dd>{{ result.city }}</dd>
+            </div>
+            <div class="result-field">
+                <dt>Latitude</dt>
+                <dd class="mono">{{ result.latitude }}</dd>
+            </div>
+            <div class="result-field">
+                <dt>Longitude</dt>
+                <dd class="mono">{{ result.longitude }}</dd>
+            </div>
+            <div class="result-field">
+                <dt>Timezone</dt>
+                <dd>{{ result.timezone }}</dd>
+            </div>
+            <div class="result-field">
+                <dt>ISP</dt>
+                <dd>{{ result.isp }}</dd>
+            </div>
+        </dl>
 
-        <p class="auth-footer">
-            Already registered? <a href="/login">Sign in</a>
-        </p>
+        <div class="result-actions">
+            <a href="/" class="btn btn-secondary">← Back to Dashboard</a>
+        </div>
     </div>
 </div>
 {% endblock %}
